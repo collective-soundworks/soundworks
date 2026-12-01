@@ -38,6 +38,12 @@ declare class Client {
      */
     get version(): string;
     /**
+     * Runtime platform on which the client is executed, i.e. 'browser' or 'node'.
+     *
+     * @type {'node'|'browser'}
+     */
+    get runtime(): "node" | "browser";
+    /**
      * Role of the client in the application.
      *
      * @type {string}
@@ -74,12 +80,6 @@ declare class Client {
      * @type {string}
      */
     get token(): string;
-    /**
-     * Runtime platform on which the client is executed, i.e. 'browser' or 'node'.
-     *
-     * @type {'node'|'browser'}
-     */
-    get runtime(): "node" | "browser";
     /**
      * @deprecated Use {@link Client#runtime} instead.
      */

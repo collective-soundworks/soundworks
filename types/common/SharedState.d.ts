@@ -160,7 +160,7 @@ declare class SharedState {
      * @example
      * const value = state.get('paramName');
      */
-    get(name: SharedStateParameterName): any;
+    get(name: SharedStateParameterName, ...args: any[]): any;
     /**
      * Get an unsafe reference to the value of a parameter of the state.
      *
@@ -176,7 +176,7 @@ declare class SharedState {
      * @example
      * const value = state.getUnsafe('paramName');
      */
-    getUnsafe(name: SharedStateParameterName): any;
+    getUnsafe(name: SharedStateParameterName, ...args: any[]): any;
     /**
      * Get all the key / value pairs of the state.
      *

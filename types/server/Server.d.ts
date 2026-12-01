@@ -70,6 +70,18 @@ declare class Server {
      */
     get version(): string;
     /**
+     * Runtime platform (for consistency with Client API), returns the 'node' constant
+     *
+     * @type {'node'}
+     */
+    get runtime(): "node";
+    /**
+     * Role of the server (for consistency with Client API), returns the 'server' constant
+     *
+     * @type {'server'}
+     */
+    get role(): "server";
+    /**
      * Id of the server, a constant set to `-1`
      * @type {number}
      * @readonly
