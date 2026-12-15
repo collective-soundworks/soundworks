@@ -1,9 +1,12 @@
-declare namespace _default {
-    let verbose: boolean;
-    function title(msg: any): void;
-    function log(msg: any): void;
-    function warn(msg: any): void;
-    function error(msg: any): void;
-}
+/**
+ * @private
+ */
+declare const _default: {
+    verbose: boolean;
+    title(msg: any): void;
+    log(msg: any): void;
+    warn(msg: any): void;
+    error(msg: any): void;
+};
 export default _default;
 //# sourceMappingURL=gated-logger.d.ts.map

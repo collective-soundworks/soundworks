@@ -1,5 +1,5 @@
-export const kServerPluginName: unique symbol;
-export default ServerPlugin;
+import BasePlugin from '../common/BasePlugin.js';
+export declare const kServerPluginName: unique symbol;
 /**
  * Base class to extend in order to create the server-side counterpart of a
  * `soundworks` plugin.
@@ -19,6 +19,7 @@ export default ServerPlugin;
  * @inheritdoc
  */
 declare class ServerPlugin extends BasePlugin {
+    #private;
     static [kServerPluginName]: string;
     /**
      * @param {Server} server - The soundworks server instance.
@@ -53,7 +54,6 @@ declare class ServerPlugin extends BasePlugin {
      * @param {ServerClient} client
      */
     removeClient(client: ServerClient): Promise<void>;
-    #private;
 }
-import BasePlugin from '../common/BasePlugin.js';
+export default ServerPlugin;
 //# sourceMappingURL=ServerPlugin.d.ts.map

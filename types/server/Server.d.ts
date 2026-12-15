@@ -1,7 +1,11 @@
-export const kServerOnSocketConnection: unique symbol;
-export const kServerIsValidConnectionToken: unique symbol;
-export const kServerOnStatusChangeCallbacks: unique symbol;
-export default Server;
+import ServerClient from './ServerClient.js';
+import ServerContextManager from './ServerContextManager.js';
+import ServerPluginManager from './ServerPluginManager.js';
+import ServerStateManager from './ServerStateManager.js';
+import ServerSockets from './ServerSockets.js';
+export declare const kServerOnSocketConnection: unique symbol;
+export declare const kServerIsValidConnectionToken: unique symbol;
+export declare const kServerOnStatusChangeCallbacks: unique symbol;
 /**
  * The `Server` class is the main entry point for soundworks server-side project.
  *
@@ -31,6 +35,7 @@ export default Server;
  * ```
  */
 declare class Server {
+    #private;
     /**
      * @param {ServerConfig} config - Configuration object for the server.
      * @throws
@@ -74,13 +79,13 @@ declare class Server {
      *
      * @type {'node'}
      */
-    get runtime(): "node";
+    get runtime(): 'node';
     /**
      * Role of the server (for consistency with Client API), returns the 'server' constant
      *
      * @type {'server'}
      */
-    get role(): "server";
+    get role(): 'server';
     /**
      * Id of the server, a constant set to `-1`
      * @type {number}
@@ -92,8 +97,7 @@ declare class Server {
      *
      * @type {'idle'|'inited'|'started'|'errored'}
      */
-    get status(): "idle" | "inited" | "started" | "errored";
-    set router(router: null);
+    get status(): 'idle' | 'inited' | 'started' | 'errored';
     /**
      * Instance of the router if any.
      *
@@ -113,6 +117,7 @@ declare class Server {
      * server.router.use('/soundfiles', express.static('soundfiles')));
      */
     get router(): null;
+    set router(router: null);
     /**
      * Instance of the Node.js `http.Server` or `https.Server`
      *
@@ -150,6 +155,8 @@ declare class Server {
      * @type {ServerContextManager}
      */
     get contextManager(): ServerContextManager<any>;
+    /** @private */
+    private #dispatchStatus;
     /**
      * Register a callback to execute when status change.
      *
@@ -162,7 +169,7 @@ declare class Server {
      *
      * @param {function} callback
      */
-    onStatusChange(callback: Function): () => boolean;
+    onStatusChange(callback: Function): () => any;
     /**
      * Attach and retrieve the global audit state of the application.
      *
@@ -255,6 +262,11 @@ declare class Server {
     stop(): Promise<void>;
     onClientConnect(callback: any): () => boolean;
     onClientDisconnect(callback: any): () => boolean;
+    /**
+     * Socket connection callback.
+     * @private
+     */
+    private [kServerOnSocketConnection];
     /** @private */
     private isProtectedClientRole;
     /**
@@ -265,6 +277,8 @@ declare class Server {
      * token is invalid.
      */
     generateAuthToken(req: any): any;
+    /** @private */
+    private [kServerIsValidConnectionToken];
     /**
      * Check if the given client is trusted, i.e. config.env.type == 'production'
      * and the client is protected behind a password.
@@ -296,20 +310,6 @@ declare class Server {
      * @deprecated
      */
     useDefaultApplicationTemplate(): void;
-    /**
-     * Socket connection callback.
-     * @private
-     */
-    private [kServerOnSocketConnection];
-    /** @private */
-    private [kServerIsValidConnectionToken];
-    /** @private */
-    private [kServerOnStatusChangeCallbacks];
-    #private;
 }
-import ServerSockets from './ServerSockets.js';
-import ServerPluginManager from './ServerPluginManager.js';
-import ServerStateManager from './ServerStateManager.js';
-import ServerContextManager from './ServerContextManager.js';
-import ServerClient from './ServerClient.js';
+export default Server;
 //# sourceMappingURL=Server.d.ts.map

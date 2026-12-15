@@ -1,9 +1,8 @@
-export const kSocketsStart: unique symbol;
-export const kSocketsStop: unique symbol;
-export const kSocketsDeleteSocket: unique symbol;
-export const kSocketsLatencyStatsWorker: unique symbol;
-export const kSocketsDebugPreventHeartBeat: unique symbol;
-export default ServerSockets;
+export declare const kSocketsStart: unique symbol;
+export declare const kSocketsStop: unique symbol;
+export declare const kSocketsDeleteSocket: unique symbol;
+export declare const kSocketsLatencyStatsWorker: unique symbol;
+export declare const kSocketsDebugPreventHeartBeat: unique symbol;
 /**
  * Manage all {@link ServerSocket} instances.
  *
@@ -11,14 +10,8 @@ export default ServerSockets;
  * rather than directly using the ServerSocket instance._
  */
 declare class ServerSockets {
+    #private;
     constructor(server: any, config: any);
-    /** @private */
-    private entries;
-    /** @private */
-    private keys;
-    /** @private */
-    private values;
-    forEach(func: any): void;
     /**
      * Initialize sockets, all sockets are added to two rooms by default:
      * - to the room corresponding to the client `role`
@@ -36,8 +29,13 @@ declare class ServerSockets {
      * @private
      */
     private [kSocketsDeleteSocket];
-    [kSocketsLatencyStatsWorker]: any;
-    [kSocketsDebugPreventHeartBeat]: boolean;
-    #private;
+    /** @private */
+    private entries;
+    /** @private */
+    private keys;
+    /** @private */
+    private values;
+    forEach(func: any): void;
 }
+export default ServerSockets;
 //# sourceMappingURL=ServerSockets.d.ts.map

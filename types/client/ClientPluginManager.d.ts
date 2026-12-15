@@ -1,4 +1,5 @@
-export default ClientPluginManager;
+import Client from './Client.js';
+import BasePluginManager from '../common/BasePluginManager.js';
 /**
  * The `PluginManager` allows to register and retrieve `soundworks` plugins.
  *
@@ -107,6 +108,5 @@ declare class ClientPluginManager<T> extends BasePluginManager {
      */
     get(id: string): Promise<T<ClientPlugin>>;
 }
-import BasePluginManager from '../common/BasePluginManager.js';
-import Client from './Client.js';
+export default ClientPluginManager;
 //# sourceMappingURL=ClientPluginManager.d.ts.map

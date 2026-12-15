@@ -1,9 +1,7 @@
-export const kClientPluginName: unique symbol;
-export default ClientPlugin;
-/**
- * ~onStateChangeCallback
- */
-export type ClientPlugin = (status: "idle" | "inited" | "started" | "errored") => any;
+import BasePlugin from '../common/BasePlugin.js';
+export declare const kClientPluginName: unique symbol;
+export type ClientPlugin = (status: 'idle' | 'inited' | 'started' | 'errored') => any;
+export type ClientPlugin = () => any;
 /**
  * Callback executed when the plugin state is updated.
  *
@@ -34,6 +32,7 @@ export type ClientPlugin = (status: "idle" | "inited" | "started" | "errored") =
  * @inheritdoc
  */
 declare class ClientPlugin extends BasePlugin {
+    #private;
     static [kClientPluginName]: string;
     /**
      * @param {Client} client - A soundworks client instance.
@@ -47,7 +46,6 @@ declare class ClientPlugin extends BasePlugin {
      * @see {@link Client}
      */
     get client(): Client;
-    #private;
 }
-import BasePlugin from '../common/BasePlugin.js';
+export default ClientPlugin;
 //# sourceMappingURL=ClientPlugin.d.ts.map

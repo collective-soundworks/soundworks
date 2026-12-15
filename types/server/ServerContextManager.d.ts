@@ -1,10 +1,11 @@
-export const kServerContextManagerStart: unique symbol;
-export const kServerContextManagerStop: unique symbol;
-export const kServerContextManagerAddClient: unique symbol;
-export const kServerContextManagerRemoveClient: unique symbol;
-export const kServerContextManagerRegister: unique symbol;
-export const kServerContextManagerContexts: unique symbol;
-export default ServerContextManager;
+import Server from './Server.js';
+import ServerContext from './ServerContext.js';
+export declare const kServerContextManagerStart: unique symbol;
+export declare const kServerContextManagerStop: unique symbol;
+export declare const kServerContextManagerAddClient: unique symbol;
+export declare const kServerContextManagerRemoveClient: unique symbol;
+export declare const kServerContextManagerRegister: unique symbol;
+export declare const kServerContextManagerContexts: unique symbol;
 /**
  * Manage the different server-side contexts and their lifecycle.
  *
@@ -15,20 +16,12 @@ export default ServerContextManager;
  * @template T
  */
 declare class ServerContextManager<T> {
+    #private;
     /**
      * @param {Server} server - Instance of the soundworks server.
      * @hideconstructor
      */
     constructor(server: Server);
-    /**
-     * Retrieve a started context from its name.
-     *
-     * _WARNING: Most of the time, you should not have to call this method manually._
-     *
-     * @param {string} contextName - Name of the context.
-     * @return {Promise<T<ServerContext>>}
-     */
-    get(contextName: string): Promise<T<ServerContext>>;
     /**
      * Register a context in the manager.
      * This method is called in the {@link ServerContext} constructor
@@ -67,10 +60,15 @@ declare class ServerContextManager<T> {
      * @private
      */
     private [kServerContextManagerRemoveClient];
-    /** @private */
-    private [kServerContextManagerContexts];
-    #private;
+    /**
+     * Retrieve a started context from its name.
+     *
+     * _WARNING: Most of the time, you should not have to call this method manually._
+     *
+     * @param {string} contextName - Name of the context.
+     * @return {Promise<T<ServerContext>>}
+     */
+    get(contextName: string): Promise<T<ServerContext>>;
 }
-import ServerContext from './ServerContext.js';
-import Server from './Server.js';
+export default ServerContextManager;
 //# sourceMappingURL=ServerContextManager.d.ts.map

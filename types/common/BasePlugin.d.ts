@@ -1,12 +1,5 @@
-export const kBasePluginStatus: unique symbol;
-export default BasePlugin;
-/**
- * Callback executed when the plugin state is updated.
- */
-export type pluginOnStateChangeCallback = (status: "idle" | "inited" | "started" | "errored") => any;
-/**
- * Delete the registered {@link pluginOnStateChangeCallback}.
- */
+export declare const kBasePluginStatus: unique symbol;
+export type pluginOnStateChangeCallback = (status: 'idle' | 'inited' | 'started' | 'errored') => any;
 export type pluginDeleteOnStateChangeCallback = () => any;
 /**
  * Callback executed when the plugin state is updated.
@@ -21,7 +14,7 @@ export type pluginDeleteOnStateChangeCallback = () => any;
  */
 /** @private */
 declare class BasePlugin {
-    constructor(id: any);
+    #private;
     /**
      * Placeholder that stores internal (local) state of the plugin. The state
      * should be modified through the `propagateStateChange` method to ensure
@@ -34,7 +27,8 @@ declare class BasePlugin {
      * @see {@link ClientPlugin#propagateStateChange}
      * @see {@link ServerPlugin#propagateStateChange}
      */
-    protected state: object;
+    state: object;
+    constructor(id: any);
     /**
      * User defined ID of the plugin.
      *
@@ -60,7 +54,7 @@ declare class BasePlugin {
      *
      * @type {'idle'|'inited'|'started'|'errored'}
      */
-    get status(): "idle" | "inited" | "started" | "errored";
+    get status(): 'idle' | 'inited' | 'started' | 'errored';
     /**
      * Start the plugin.
      *
@@ -150,8 +144,6 @@ declare class BasePlugin {
      * @see {@link BasePluginManager#onStateChange}
      */
     propagateStateChange(updates: object): void;
-    /** @private */
-    private [kBasePluginStatus];
-    #private;
 }
+export default BasePlugin;
 //# sourceMappingURL=BasePlugin.d.ts.map

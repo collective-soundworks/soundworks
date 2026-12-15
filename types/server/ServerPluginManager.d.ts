@@ -1,7 +1,7 @@
-export const kServerPluginManagerCheckRegisteredPlugins: unique symbol;
-export const kServerPluginManagerAddClient: unique symbol;
-export const kServerPluginManagerRemoveClient: unique symbol;
-export default ServerPluginManager;
+import BasePluginManager from '../common/BasePluginManager.js';
+export declare const kServerPluginManagerCheckRegisteredPlugins: unique symbol;
+export declare const kServerPluginManagerAddClient: unique symbol;
+export declare const kServerPluginManagerRemoveClient: unique symbol;
 /**
  * The `PluginManager` allows to register and retrieve `soundworks` plugins.
  *
@@ -61,6 +61,12 @@ export default ServerPluginManager;
 declare class ServerPluginManager<T> extends BasePluginManager {
     /** @hideconstructor */
     constructor(server: any);
+    /** @private */
+    private [kServerPluginManagerCheckRegisteredPlugins];
+    /** @private */
+    private [kServerPluginManagerAddClient];
+    /** @private */
+    private [kServerPluginManagerRemoveClient];
     /**
      * Register a plugin into the manager.
      *
@@ -104,12 +110,6 @@ declare class ServerPluginManager<T> extends BasePluginManager {
      * @returns {Promise<T<ServerPlugin>>}
      */
     get(id: any): Promise<T<ServerPlugin>>;
-    /** @private */
-    private [kServerPluginManagerCheckRegisteredPlugins];
-    /** @private */
-    private [kServerPluginManagerAddClient];
-    /** @private */
-    private [kServerPluginManagerRemoveClient];
 }
-import BasePluginManager from '../common/BasePluginManager.js';
+export default ServerPluginManager;
 //# sourceMappingURL=ServerPluginManager.d.ts.map

@@ -1,9 +1,9 @@
 /** @private */
 export default class PromiseStore {
-    constructor(name: any);
     name: any;
     store: Map<any, any>;
     generateId: Function;
+    constructor(name: any);
     createPromise(): {
         id: any;
         promise: any;

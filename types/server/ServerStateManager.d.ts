@@ -1,10 +1,10 @@
-export const kServerStateManagerAddClient: unique symbol;
-export const kServerStateManagerRemoveClient: unique symbol;
-export const kServerStateManagerHasClient: unique symbol;
-export const kServerStateManagerDeletePrivateState: unique symbol;
-export const kServerStateManagerGetUpdateHooks: unique symbol;
-export const kStateManagerClientsByNodeId: unique symbol;
-export default ServerStateManager;
+import BaseStateManager, { kStateManagerInit } from '../common/BaseStateManager.js';
+export declare const kServerStateManagerAddClient: unique symbol;
+export declare const kServerStateManagerRemoveClient: unique symbol;
+export declare const kServerStateManagerHasClient: unique symbol;
+export declare const kServerStateManagerDeletePrivateState: unique symbol;
+export declare const kServerStateManagerGetUpdateHooks: unique symbol;
+export declare const kStateManagerClientsByNodeId: unique symbol;
 export type serverStateManagerCreateHook = () => any;
 export type serverStateManagerUpdateHook = () => any;
 export type serverStateManagerDeleteHook = () => any;
@@ -89,6 +89,39 @@ export type serverStateManagerDeleteHook = () => any;
  * @hideconstructor
  */
 declare class ServerStateManager extends BaseStateManager {
+    #private;
+    constructor();
+    /** @private */
+    private [kStateManagerInit];
+    /** @private */
+    private [kServerStateManagerDeletePrivateState];
+    /** @private */
+    private [kServerStateManagerGetUpdateHooks];
+    /** @private */
+    private [kServerStateManagerHasClient];
+    /**
+     * Add a client to the manager.
+     *
+     * This is automatically handled by the {@link Server} when a client connects.
+     *
+     * @param {number} nodeId - Unique id of the client node
+     * @param {object} transport - Transport mechanism to communicate with the
+     *  client. Must implement a basic EventEmitter API.
+     *
+     * @private
+     */
+    private [kServerStateManagerAddClient];
+    /**
+     * Remove a client from the manager and clean all related states.
+     *
+     * This method is automatically called by the {@link Server} when a client disconnects.
+     *
+     * @param {number} nodeId - Id of the client node, as given in
+     *  {@link client.StateManager}
+     *
+     * @private
+     */
+    private [kServerStateManagerRemoveClient];
     /**
      * Define a generic class from which {@link SharedState}s can be created.
      *
@@ -252,41 +285,6 @@ declare class ServerStateManager extends BaseStateManager {
      * @deprecated Use {@link ServerStateManager#defineClass} instead.
      */
     deleteSchema(className: any): void;
-    /** @private */
-    private [kStateManagerInit];
-    /** @private */
-    private [kServerStateManagerDeletePrivateState];
-    /** @private */
-    private [kServerStateManagerGetUpdateHooks];
-    /** @private */
-    private [kServerStateManagerHasClient];
-    /**
-     * Add a client to the manager.
-     *
-     * This is automatically handled by the {@link Server} when a client connects.
-     *
-     * @param {number} nodeId - Unique id of the client node
-     * @param {object} transport - Transport mechanism to communicate with the
-     *  client. Must implement a basic EventEmitter API.
-     *
-     * @private
-     */
-    private [kServerStateManagerAddClient];
-    /**
-     * Remove a client from the manager and clean all related states.
-     *
-     * This method is automatically called by the {@link Server} when a client disconnects.
-     *
-     * @param {number} nodeId - Id of the client node, as given in
-     *  {@link client.StateManager}
-     *
-     * @private
-     */
-    private [kServerStateManagerRemoveClient];
-    /** @private */
-    private [kStateManagerClientsByNodeId];
-    #private;
 }
-import BaseStateManager from '../common/BaseStateManager.js';
-import { kStateManagerInit } from '../common/BaseStateManager.js';
+export default ServerStateManager;
 //# sourceMappingURL=ServerStateManager.d.ts.map

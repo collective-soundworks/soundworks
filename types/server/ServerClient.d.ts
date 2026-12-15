@@ -1,5 +1,4 @@
-export const kServerClientToken: unique symbol;
-export default ServerClient;
+export declare const kServerClientToken: unique symbol;
 /**
  * Server-side representation of a client.
  *
@@ -7,6 +6,7 @@ export default ServerClient;
  * @see {@link Client}
  */
 declare class ServerClient {
+    #private;
     /**
      * @param {String} role - Role of the client
      * @param {ServerSocket} socket - Socket connection with the client
@@ -36,11 +36,6 @@ declare class ServerClient {
      * @type {ServerSocket}
      */
     get socket(): ServerSocket;
-    /**
-     * Set in `server[kServerOnSocketConnection]`
-     * @private
-     */
-    private [kServerClientToken];
-    #private;
 }
+export default ServerClient;
 //# sourceMappingURL=ServerClient.d.ts.map

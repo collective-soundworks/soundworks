@@ -1,5 +1,5 @@
-export const kClientContextStatus: unique symbol;
-export default ClientContext;
+import Client from './Client.js';
+export declare const kClientContextStatus: unique symbol;
 /**
  * Base class to extend in order to implement a new Context.
  *
@@ -43,6 +43,7 @@ export default ClientContext;
  * ```
  */
 declare class ClientContext {
+    #private;
     /**
      * @param {Client} client - The soundworks client instance.
      * @throws Will throw if the first argument is not a soundworks client instance.
@@ -57,7 +58,7 @@ declare class ClientContext {
      * Status of the context.
      * @type {'idle'|'inited'|'started'|'errored'}
      */
-    get status(): "idle" | "inited" | "started" | "errored";
+    get status(): 'idle' | 'inited' | 'started' | 'errored';
     /**
      * Optional user-defined name of the context (defaults to the class name).
      *
@@ -158,8 +159,6 @@ declare class ClientContext {
      * }
      */
     exit(): Promise<void>;
-    [kClientContextStatus]: string;
-    #private;
 }
-import Client from './Client.js';
+export default ClientContext;
 //# sourceMappingURL=ClientContext.d.ts.map

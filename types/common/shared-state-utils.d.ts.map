@@ -1,1 +1,1 @@
-{"version":3,"file":"shared-state-utils.d.ts","sourceRoot":"","sources":["../../src/common/shared-state-utils.js"],"names":[],"mappings":"AAKA;;;;EAwEC;AAGD;;;;GAIG;AACH,6FAgBC"}
+{"version":3,"file":"shared-state-utils.d.ts","sourceRoot":"","sources":["../../src/common/shared-state-utils.js"],"names":[],"mappings":"AAKA,wBAAgB,sBAAsB,CAAC,MAAM,KAAA,EAAE,mBAAmB,KAAA,EAAE,yBAAyB,KAAA,EAAE,mBAAmB,KAAA;;;;EAwEjH;AAGD;;;;GAIG;AACH,wBAAgB,iBAAiB,CAAC,OAAO,KAAA,EAAE,SAAS,KAAA,EAAE,gBAAgB,KAAA,QAgBrE"}

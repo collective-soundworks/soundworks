@@ -1,31 +1,42 @@
-export namespace sharedOptions {
-    let nullable: boolean;
-    let event: boolean;
-    let required: boolean;
-    let metas: {};
-    let filterChange: boolean;
-    let immediate: boolean;
-    let acknowledge: boolean;
-}
-export namespace types {
-    export namespace boolean {
-        let required_1: string[];
-        export { required_1 as required };
-        export namespace defaultOptions { }
-        export function coerceFunction(name: any, def: any, value: any): value is true;
-    }
-    export namespace string {
-        let required_2: string[];
-        export { required_2 as required };
-        export namespace defaultOptions_1 { }
-        export { defaultOptions_1 as defaultOptions };
-        export function coerceFunction_1(name: any, def: any, value: any): string;
-        export { coerceFunction_1 as coerceFunction };
-    }
-    export namespace integer {
-        let required_3: string[];
-        export { required_3 as required };
-        const defaultOptions_2: {
+export declare const sharedOptions: {
+    nullable: boolean;
+    event: boolean;
+    required: boolean;
+    metas: {};
+    filterChange: boolean;
+    immediate: boolean;
+    acknowledge: boolean;
+};
+export declare const types: {
+    boolean: {
+        required: string[];
+        readonly defaultOptions: {
+            nullable: boolean;
+            event: boolean;
+            required: boolean;
+            metas: {};
+            filterChange: boolean;
+            immediate: boolean;
+            acknowledge: boolean;
+        };
+        coerceFunction: (name: any, def: any, value: any) => value is true;
+    };
+    string: {
+        required: string[];
+        readonly defaultOptions: {
+            nullable: boolean;
+            event: boolean;
+            required: boolean;
+            metas: {};
+            filterChange: boolean;
+            immediate: boolean;
+            acknowledge: boolean;
+        };
+        coerceFunction: (name: any, def: any, value: any) => string;
+    };
+    integer: {
+        required: string[];
+        readonly defaultOptions: {
             nullable: boolean;
             event: boolean;
             required: boolean;
@@ -37,15 +48,12 @@ export namespace types {
             min: number;
             max: number;
         };
-        export { defaultOptions_2 as defaultOptions };
-        export function sanitizeDescription(def: any): any;
-        export function coerceFunction_2(name: any, def: any, value: any): number;
-        export { coerceFunction_2 as coerceFunction };
-    }
-    export namespace float {
-        let required_4: string[];
-        export { required_4 as required };
-        const defaultOptions_3: {
+        sanitizeDescription: (def: any) => any;
+        coerceFunction: (name: any, def: any, value: any) => number;
+    };
+    float: {
+        required: string[];
+        readonly defaultOptions: {
             nullable: boolean;
             event: boolean;
             required: boolean;
@@ -57,33 +65,39 @@ export namespace types {
             min: number;
             max: number;
         };
-        export { defaultOptions_3 as defaultOptions };
-        export function sanitizeDescription_1(def: any): any;
-        export { sanitizeDescription_1 as sanitizeDescription };
-        export function coerceFunction_3(name: any, def: any, value: any): number;
-        export { coerceFunction_3 as coerceFunction };
-    }
-    export namespace _enum {
-        let required_5: string[];
-        export { required_5 as required };
-        export namespace defaultOptions_4 { }
-        export { defaultOptions_4 as defaultOptions };
-        export function coerceFunction_4(name: any, def: any, value: any): any;
-        export { coerceFunction_4 as coerceFunction };
-    }
-    export { _enum as enum };
-    export namespace any {
-        let required_6: string[];
-        export { required_6 as required };
-        export namespace defaultOptions_5 { }
-        export { defaultOptions_5 as defaultOptions };
-        export function coerceFunction_5(name: any, def: any, value: any): any;
-        export { coerceFunction_5 as coerceFunction };
-    }
-}
-export default ParameterBag;
+        sanitizeDescription: (def: any) => any;
+        coerceFunction: (name: any, def: any, value: any) => number;
+    };
+    enum: {
+        required: string[];
+        readonly defaultOptions: {
+            nullable: boolean;
+            event: boolean;
+            required: boolean;
+            metas: {};
+            filterChange: boolean;
+            immediate: boolean;
+            acknowledge: boolean;
+        };
+        coerceFunction: (name: any, def: any, value: any) => any;
+    };
+    any: {
+        required: string[];
+        readonly defaultOptions: {
+            nullable: boolean;
+            event: boolean;
+            required: boolean;
+            metas: {};
+            filterChange: boolean;
+            immediate: boolean;
+            acknowledge: boolean;
+        };
+        coerceFunction: (name: any, def: any, value: any) => any;
+    };
+};
 /** @private */
 declare class ParameterBag {
+    #private;
     static validateDescription(description: any): void;
     static getFullDescription(description: any): any;
     constructor(description: any, initValues?: {});
@@ -161,6 +175,6 @@ declare class ParameterBag {
     getInitValues(): {};
     getDefaults(): {};
     getParamListByDescriptor(descriptorName: any, descriptorValue: any): string[];
-    #private;
 }
+export default ParameterBag;
 //# sourceMappingURL=ParameterBag.d.ts.map

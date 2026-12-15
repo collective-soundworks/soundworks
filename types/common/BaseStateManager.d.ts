@@ -1,16 +1,10 @@
-export const kStateManagerInit: unique symbol;
-export const kStateManagerDeleteState: unique symbol;
-export const kPendingSharedStateConstructionData: unique symbol;
-export const kStateManagerClient: unique symbol;
-export default BaseStateManager;
-/**
- * Callback executed when a state is created on the network.
- */
+import SharedState from './SharedState.js';
+import SharedStateCollection from './SharedStateCollection.js';
+export declare const kStateManagerInit: unique symbol;
+export declare const kStateManagerDeleteState: unique symbol;
+export declare const kPendingSharedStateConstructionData: unique symbol;
+export declare const kStateManagerClient: unique symbol;
 export type stateManagerObserveCallback = () => any;
-/**
- * Callback to execute in order to remove a {@link stateManagerObserveCallback}
- * from the list of observer.
- */
 export type stateManagerDeleteObserveCallback = () => any;
 /**
  * Callback executed when a state is created on the network.
@@ -29,6 +23,19 @@ export type stateManagerDeleteObserveCallback = () => any;
  */
 /** @private */
 declare class BaseStateManager {
+    #private;
+    constructor();
+    /** @private */
+    private [kStateManagerDeleteState];
+    /**
+     * Executed on `client.init`
+     * @param {Number} id - Id of the node.
+     * @param {Object} transport - Transport to use for synchronizing the states.
+     *  Must implement a basic EventEmitter API.
+     *
+     * @private
+     */
+    private [kStateManagerInit];
     /**
      * Validates the given class description.
      *
@@ -56,189 +63,37 @@ declare class BaseStateManager {
      * @example
      * const state = await client.stateManager.create('my-class');
      */
-    create(className: SharedStateClassName, initValues?: {
-        [x: string]: any;
-    }): Promise<SharedState>;
-    /**
-     * Attach to an existing {@link SharedState} instance.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the class.
-     * @returns {Promise<SharedState>}
-     *
-     * @example
-     * const state = await client.stateManager.attach('my-class');
-     */
+    create(className: SharedStateClassName, initValues?: Record<string, any>): Promise<SharedState>;
     attach(className: SharedStateClassName): Promise<SharedState>;
-    /**
-     * Attach to an existing {@link SharedState} instance.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the class.
-     * @param {number} stateId - Id of the state
-     * @returns {Promise<SharedState>}
-     *
-     * @example
-     * const state = await client.stateManager.attach('my-class', stateId);
-     */
     attach(className: SharedStateClassName, stateId: number): Promise<SharedState>;
-    /**
-     * Attach to an existing {@link SharedState} instance.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the class.
-     * @param {Object} [options={}]
-     * @param {string[]} [options.whiteList] - White list of parameter names to track (as precedence over `blackList`).
-     * @param {string[]} [options.blackList] - Black list of parameter names to ignore.
-     * @returns {Promise<SharedState>}
-     *
-     * @example
-     * const state = await client.stateManager.attach('my-class', ['some-param']);
-     */
     attach(className: SharedStateClassName, options?: {
-        whiteList?: string[] | undefined;
-        blackList?: string[] | undefined;
-    } | undefined): Promise<SharedState>;
-    /**
-     * Attach to an existing {@link SharedState} instance.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the class.
-     * @param {number} stateId - Id of the state
-     * @param {object} [options={}]
-     * @param {string[]} [options.whiteList] - White list of parameter names to track (as precedence over `blackList`).
-     * @param {string[]} [options.blackList] - Black list of parameter names to ignore.
-     * @returns {Promise<SharedState>}
-     *
-     * @example
-     * const state = await client.stateManager.attach('my-class', stateId, ['some-param']);
-     */
+        whiteList?: string[];
+        blackList?: string[];
+    }): Promise<SharedState>;
     attach(className: SharedStateClassName, stateId: number, options?: {
-        whiteList?: string[] | undefined;
-        blackList?: string[] | undefined;
-    } | undefined): Promise<SharedState>;
-    /**
-     * Observe all the {@link SharedState} instances that are created on the network.
-     *
-     * @overload
-     * @param {stateManagerObserveCallback} callback - Function to execute when a
-     *   new {@link SharedState} is created on the network.
-     * @example
-     * client.stateManager.observe(async (className, stateId) => {
-     *   if (className === 'my-shared-state-class') {
-     *     const attached = await client.stateManager.attach(className, stateId);
-     *   }
-     * });
-     */
+        whiteList?: string[];
+        blackList?: string[];
+    }): Promise<SharedState>;
     observe(callback: stateManagerObserveCallback): any;
-    /**
-     * Observe all the {@link SharedState} instances of given {@link SharedStateClassName}
-     * that are created on the network.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Observe only ${@link SharedState}
-     *   of given name.
-     * @param {stateManagerObserveCallback} callback - Function to execute when a
-     *   new {@link SharedState} is created on the network.
-     * @example
-     * client.stateManager.observe('my-shared-state-class', async (className, stateId) => {
-     *   const attached = await client.stateManager.attach(className, stateId);
-     * });
-     */
     observe(className: SharedStateClassName, callback: stateManagerObserveCallback): any;
-    /**
-     * Observe all the {@link SharedState} instances of given excluding the ones
-     * created by the current node.
-     *
-     * @overload
-     * @param {stateManagerObserveCallback} callback - Function to execute when a
-     *   new {@link SharedState} is created on the network.
-     * @param {object} options - Options.
-     * @param {boolean} [options.excludeLocal=false] - If set to true, exclude states
-     *   created by the same node from the collection.
-     * @example
-     * client.stateManager.observe(async (className, stateId) => {
-     *   if (className === 'my-shared-state-class') {
-     *     const attached = await client.stateManager.attach(className, stateId);
-     *   }
-     * }, { excludeLocal: true });
-     */
     observe(callback: stateManagerObserveCallback, options: {
-        excludeLocal?: boolean | undefined;
+        excludeLocal?: boolean;
     }): any;
-    /**
-     * Observe all the {@link SharedState} instances of given {@link SharedStateClassName}
-     * that are created on the network, excluding the ones created by the current node.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Observe only ${@link SharedState}
-     *   of given name.
-     * @param {stateManagerObserveCallback} callback - Function to execute when a
-     *   new {@link SharedState} is created on the network.
-     * @param {object} options - Options.
-     * @param {boolean} [options.excludeLocal=false] - If set to true, exclude states
-     *   created by the same node from the collection.
-     * @example
-     * client.stateManager.observe('my-shared-state-class', async (className, stateId) => {
-     *   const attached = await client.stateManager.attach(className, stateId);
-     * }, { excludeLocal: true });
-     */
     observe(className: SharedStateClassName, callback: stateManagerObserveCallback, options: {
-        excludeLocal?: boolean | undefined;
+        excludeLocal?: boolean;
     }): any;
-    /**
-     * Returns a collection of all the states created from a given shared state class.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the shared state class.
-     * @returns {Promise<SharedStateCollection>}
-     *
-     * @example
-     * const collection = await client.stateManager.getCollection(className);
-     */
+    /** @private */
+    private #filterObserve;
     getCollection(className: SharedStateClassName): Promise<SharedStateCollection>;
-    /**
-     * Returns a collection of all the states created from a given shared state class.
-     *
-     * @overload
-     * @param {SharedStateClassName} className - Name of the shared state class.
-     * @param {object} [options={}] - Options.
-     * @param {boolean} [options.excludeLocal=false] - If set to true, exclude states
-     *  created by the same node from the collection.
-     * @param {string[]} [options.whiteList] - White list of parameter names to track (as precedence over `blackList`).
-     * @param {string[]} [options.blackList] - Black list of parameter names to ignore.
-     * @returns {Promise<SharedStateCollection>}
-     *
-     * @example
-     * const collection = await client.stateManager.getCollection(className, {
-     *   blackList: ['my-param'],
-     *   excludeLocal: true,
-     * });
-     */
     getCollection(className: SharedStateClassName, options?: {
-        excludeLocal?: boolean | undefined;
-        whiteList?: string[] | undefined;
-        blackList?: string[] | undefined;
-    } | undefined): Promise<SharedStateCollection>;
+        excludeLocal?: boolean;
+        whiteList?: string[];
+        blackList?: string[];
+    }): Promise<SharedStateCollection>;
     /**
      * @deprecated Use {@link BaseStateManager#getClassDescription} instead.
      */
-    getSchema(className: any): Promise<any>;
-    /** @private */
-    private [kStateManagerDeleteState];
-    /**
-     * Executed on `client.init`
-     * @param {Number} id - Id of the node.
-     * @param {Object} transport - Transport to use for synchronizing the states.
-     *  Must implement a basic EventEmitter API.
-     *
-     * @private
-     */
-    private [kStateManagerInit];
-    /** @private */
-    private [kStateManagerClient];
-    #private;
+    getSchema(className: any): Promise<Record<string, SharedStateParameterDescription>>;
 }
-import SharedState from './SharedState.js';
-import SharedStateCollection from './SharedStateCollection.js';
+export default BaseStateManager;
 //# sourceMappingURL=BaseStateManager.d.ts.map

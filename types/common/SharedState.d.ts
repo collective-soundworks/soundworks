@@ -1,12 +1,5 @@
-export const kSharedStatePromiseStore: unique symbol;
-export default SharedState;
-/**
- * Callback executed when updates are applied on a {@link SharedState}.
- */
+export declare const kSharedStatePromiseStore: unique symbol;
 export type sharedStateOnUpdateCallback = (newValues: Object | any, oldValues: Object | any, unsubscribe: sharedStateDeleteOnUpdateCallback) => any;
-/**
- * Delete the registered {@link sharedStateOnUpdateCallback}.
- */
 export type sharedStateDeleteOnUpdateCallback = () => any;
 /**
  * Callback executed when updates are applied on a {@link SharedState}.
@@ -83,6 +76,8 @@ export type sharedStateDeleteOnUpdateCallback = () => any;
  * ```
  */
 declare class SharedState {
+    #private;
+    constructor();
     /**
      * Id of the state
      * @type {Number}
@@ -122,28 +117,7 @@ declare class SharedState {
      * const paramDescription = state.getDescription('my-param');
      */
     getDescription(paramName?: string): SharedStateClassDescription | SharedStateParameterDescription;
-    /**
-     * Update the values of the state.
-     *
-     * The returned `Promise` resolves on an object that contains the applied updates,
-     * and resolves after all the `onUpdate` callbacks have resolved themselves
-     *
-     * @overload
-     * @param {object} updates - Key / value pairs of updates to apply to the state.
-     * @returns {Promise<Object>} - Promise to the (coerced) updates.
-     */
     set(updates: object): Promise<Object>;
-    /**
-     * Update the values of the state.
-     *
-     * The returned `Promise` resolves on an object that contains the applied updates,
-     * and resolves after all the `onUpdate` callbacks have resolved themselves
-     *
-     * @overload
-     * @param {SharedStateParameterName} name - Name of the parameter.
-     * @param {*} value - Value of the parameter.
-     * @returns {Promise<Object>} - Promise to the (coerced) updates.
-     */
     set(name: SharedStateParameterName, value: any): Promise<Object>;
     /**
      * Get the value of a parameter of the state.
@@ -160,7 +134,7 @@ declare class SharedState {
      * @example
      * const value = state.get('paramName');
      */
-    get(name: SharedStateParameterName, ...args: any[]): any;
+    get(name: SharedStateParameterName): any;
     /**
      * Get an unsafe reference to the value of a parameter of the state.
      *
@@ -176,7 +150,7 @@ declare class SharedState {
      * @example
      * const value = state.getUnsafe('paramName');
      */
-    getUnsafe(name: SharedStateParameterName, ...args: any[]): any;
+    getUnsafe(name: SharedStateParameterName): any;
     /**
      * Get all the key / value pairs of the state.
      *
@@ -258,7 +232,6 @@ declare class SharedState {
      *   // ...
      * });
      */
-    onUpdate(callback: sharedStateOnUpdateCallback, executeListener?: boolean | undefined): sharedStateDeleteOnUpdateCallback;
     /**
      * Subscribe to updates in the state filtered by a given parameter name.
      *
@@ -274,7 +247,87 @@ declare class SharedState {
      *   // ...
      * });
      */
-    onUpdate(paramName: SharedStateParameterName, callback: sharedStateOnUpdateCallback, executeListener?: boolean | undefined): sharedStateDeleteOnUpdateCallback;
+    /**
+     * Subscribe to state updates.
+     *
+     * Alternative signatures:
+     * - `state.onUpdate(callback, executeListener)`
+     * - `state.onUpdate(paramName, callback, executeListener)`
+     *
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateOnUpdateCallback} callback
+     *  Callback to execute when an update is applied on the state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateDeleteOnUpdateCallback}
+     * @example
+     * const unsubscribe = state.onUpdate(async (newValues, oldValues) =>  {
+     *   for (let [key, value] of Object.entries(newValues)) {
+     *      switch (key) {
+     *        // do something
+     *      }
+     *   }
+     * });
+     *
+     * // later
+     * unsubscribe();
+     */
+    onUpdate(callback: sharedStateOnUpdateCallback, executeListener?: boolean): sharedStateDeleteOnUpdateCallback;
+    /**
+     * Subscribe to any updates in the state.
+     *
+     * @overload
+     * @param {sharedStateOnUpdateCallback} callback
+     *  Callback to execute when an update is applied on the state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateDeleteOnUpdateCallback}
+     * @example
+     * state.onUpdate(updates => {
+     *   // ...
+     * });
+     */
+    /**
+     * Subscribe to updates in the state filtered by a given parameter name.
+     *
+     * @overload
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateOnUpdateCallback} callback
+     *  Callback to execute when an update is applied on the state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateDeleteOnUpdateCallback}
+     * @example
+     * state.onUpdate('my-param', myValue => {
+     *   // ...
+     * });
+     */
+    /**
+     * Subscribe to state updates.
+     *
+     * Alternative signatures:
+     * - `state.onUpdate(callback, executeListener)`
+     * - `state.onUpdate(paramName, callback, executeListener)`
+     *
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateOnUpdateCallback} callback
+     *  Callback to execute when an update is applied on the state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateDeleteOnUpdateCallback}
+     * @example
+     * const unsubscribe = state.onUpdate(async (newValues, oldValues) =>  {
+     *   for (let [key, value] of Object.entries(newValues)) {
+     *      switch (key) {
+     *        // do something
+     *      }
+     *   }
+     * });
+     *
+     * // later
+     * unsubscribe();
+     */
+    onUpdate(paramName: SharedStateParameterName, callback: sharedStateOnUpdateCallback, executeListener?: boolean): sharedStateDeleteOnUpdateCallback;
     /**
      * Register a function to execute when detaching from the state. The function
      * will be executed before the `detach` promise resolves.
@@ -312,9 +365,7 @@ declare class SharedState {
     /**
      * @deprecated Use {@link SharedState#getDescription} instead.
      */
-    getSchema(paramName?: null): any;
-    /** @private */
-    private [kSharedStatePromiseStore];
-    #private;
+    getSchema(paramName?: null): Record<string, SharedStateParameterDescription> | SharedStateParameterDescription;
 }
+export default SharedState;
 //# sourceMappingURL=SharedState.d.ts.map

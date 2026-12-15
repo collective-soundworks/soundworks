@@ -1,5 +1,5 @@
 /** @private */
-export function packStringMessage(channel: any, ...args: any[]): string;
+export declare function packStringMessage(channel: any, ...args: any[]): string;
 /** @private */
-export function unpackStringMessage(data: any): any;
+export declare function unpackStringMessage(data: any): any;
 //# sourceMappingURL=sockets-utils.d.ts.map

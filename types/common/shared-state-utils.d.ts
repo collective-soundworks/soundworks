@@ -1,4 +1,4 @@
-export function sanitizeOnUpdateParams(caller: any, paramNameOrListener: any, listenerOrExecuteCallback: any, someExecuteListener: any, ...args: any[]): {
+export declare function sanitizeOnUpdateParams(caller: any, paramNameOrListener: any, listenerOrExecuteCallback: any, someExecuteListener: any): {
     paramName: any;
     listener: any;
     executeListener: boolean | undefined;
@@ -8,5 +8,5 @@ export function sanitizeOnUpdateParams(caller: any, paramNameOrListener: any, li
  * Used in ServerStateManager and SharedStateCollection
  * @private
  */
-export function checkValidFilters(options: any, className: any, classDescription: any): void;
+export declare function checkValidFilters(options: any, className: any, classDescription: any): void;
 //# sourceMappingURL=shared-state-utils.d.ts.map

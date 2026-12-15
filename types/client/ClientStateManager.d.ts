@@ -1,7 +1,4 @@
-export default ClientStateManager;
-/**
- * ~ObserveCallback
- */
+import BaseStateManager from '../common/BaseStateManager.js';
 export type ClientStateManager = () => any;
 /**
  * @callback ClientStateManager~ObserveCallback
@@ -66,5 +63,5 @@ export type ClientStateManager = () => any;
  */
 declare class ClientStateManager extends BaseStateManager {
 }
-import BaseStateManager from '../common/BaseStateManager.js';
+export default ClientStateManager;
 //# sourceMappingURL=ClientStateManager.d.ts.map

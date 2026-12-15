@@ -1,6 +1,5 @@
-export const kSocketClientId: unique symbol;
-export const kSocketTerminate: unique symbol;
-export default ServerSocket;
+export declare const kSocketClientId: unique symbol;
+export declare const kSocketTerminate: unique symbol;
 /**
  * Simple publish / subscribe wrapper built on top of the
  * [ws](https://github.com/websockets/ws) library.
@@ -14,7 +13,17 @@ export default ServerSocket;
  * @hideconstructor
  */
 declare class ServerSocket {
+    #private;
     constructor(ws: any, sockets: any);
+    /**
+     * Removes all listeners and immediately close the web socket.
+     *
+     * Is automatically called when socket is closed on the client side or when
+     * Server is stopped
+     *
+     * @private
+     */
+    private [kSocketTerminate];
     /**
      * Reference to the @link{ServerSockets} instance.
      */
@@ -56,15 +65,6 @@ declare class ServerSocket {
      * @param {string} channel - Channel name.
      */
     removeAllListeners(channel?: string): void;
-    /**
-     * Removes all listeners and immediately close the web socket.
-     *
-     * Is automatically called when socket is closed on the client side or when
-     * Server is stopped
-     *
-     * @private
-     */
-    private [kSocketTerminate];
-    #private;
 }
+export default ServerSocket;
 //# sourceMappingURL=ServerSocket.d.ts.map

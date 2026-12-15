@@ -1,5 +1,4 @@
-export const kSocketTerminate: unique symbol;
-export default ClientSocket;
+export declare const kSocketTerminate: unique symbol;
 /**
  * The ClientSocket class is a simple publish / subscribe wrapper built on top of the
  * [isomorphic-ws](https://github.com/heineiuo/isomorphic-ws) library.
@@ -21,6 +20,7 @@ export default ClientSocket;
  * @hideconstructor
  */
 declare class ClientSocket {
+    #private;
     constructor(role: any, config: any, socketOptions: any);
     /**
      * Initialize a websocket connection with the server. Automatically called
@@ -31,6 +31,17 @@ declare class ClientSocket {
      * @private
      */
     private init;
+    /**
+     * Removes all listeners and immediately close the two sockets. Is automatically
+     * called on `client.stop()`
+     *
+     * Is also called when a disconnection is detected by the heartbeat (note that
+     * in this case, the launcher will call `client.stop()` but the listeners are
+     * already cleared so the event will be triggered only once.
+     *
+     * @private
+     */
+    private [kSocketTerminate];
     /**
      * Send messages with JSON compatible data types on a given channel.
      *
@@ -65,17 +76,6 @@ declare class ClientSocket {
      * Close the socket, will dispatch the close event. For debug testing purpose
      */
     close(): void;
-    /**
-     * Removes all listeners and immediately close the two sockets. Is automatically
-     * called on `client.stop()`
-     *
-     * Is also called when a disconnection is detected by the heartbeat (note that
-     * in this case, the launcher will call `client.stop()` but the listeners are
-     * already cleared so the event will be triggered only once.
-     *
-     * @private
-     */
-    private [kSocketTerminate];
-    #private;
 }
+export default ClientSocket;
 //# sourceMappingURL=ClientSocket.d.ts.map

@@ -1,1 +1,1 @@
-{"version":3,"file":"audit-state-class-description.d.ts","sourceRoot":"","sources":["../../src/server/audit-state-class-description.js"],"names":[],"mappings":""}
+{"version":3,"file":"audit-state-class-description.d.ts","sourceRoot":"","sources":["../../src/server/audit-state-class-description.js"],"names":[],"mappings":"AAAA;;;GAGG;;IAED;;;;;;;;OAQG;IACH,UAAU;QACR,IAAI;QACJ,OAAO;;IAGT;;OAEG;IACH,qBAAqB;QACnB,IAAI;QACJ,OAAO;;IAGT;;OAEG;IACH,2BAA2B;QACzB,IAAI;QACJ,OAAO;;IAGT;;OAEG;IACH,2BAA2B;QACzB,IAAI;QACJ,OAAO"}

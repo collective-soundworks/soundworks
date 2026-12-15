@@ -1,7 +1,6 @@
-export const kClientContextManagerStart: unique symbol;
-export const kClientContextManagerStop: unique symbol;
-export const kClientContextManagerRegister: unique symbol;
-export default ClientContextManager;
+export declare const kClientContextManagerStart: unique symbol;
+export declare const kClientContextManagerStop: unique symbol;
+export declare const kClientContextManagerRegister: unique symbol;
 /**
  * Manage the different contexts and their lifecycle.
  *
@@ -12,15 +11,7 @@ export default ClientContextManager;
  * @hideconstructor
  */
 declare class ClientContextManager {
-    /**
-     * Retrieve a started context from its name.
-     *
-     * _WARNING: Most of the time, you should not have to call this method manually._
-     *
-     * @param {string} contextName - Name of the context.
-     * @returns {Promise<ClientContext>}
-     */
-    get(contextName: string): Promise<ClientContext>;
+    #private;
     /**
      * Register the context into the manager. Is called in context constructor.
      *
@@ -38,6 +29,15 @@ declare class ClientContextManager {
      * @private
      */
     private [kClientContextManagerStop];
-    #private;
+    /**
+     * Retrieve a started context from its name.
+     *
+     * _WARNING: Most of the time, you should not have to call this method manually._
+     *
+     * @param {string} contextName - Name of the context.
+     * @returns {Promise<ClientContext>}
+     */
+    get(contextName: string): Promise<ClientContext>;
 }
+export default ClientContextManager;
 //# sourceMappingURL=ClientContextManager.d.ts.map

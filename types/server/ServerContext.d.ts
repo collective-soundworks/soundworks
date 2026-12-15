@@ -1,5 +1,6 @@
-export const kServerContextStatus: unique symbol;
-export default ServerContext;
+import ServerClient from './ServerClient.js';
+import Server from './Server.js';
+export declare const kServerContextStatus: unique symbol;
 /**
  * Base class to extend in order to implement the optional server-side counterpart
  * of a {@link ClientContext}. If not defined, a default context will be created
@@ -65,6 +66,7 @@ export default ServerContext;
  * ```
  */
 declare class ServerContext {
+    #private;
     /**
      * @param {Server} server - The soundworks server instance.
      * @param {string|string[]} [roles=[]] - Optional list of client roles that can
@@ -201,10 +203,6 @@ declare class ServerContext {
      * }
      */
     exit(client: ServerClient): Promise<any>;
-    /** @private */
-    private [kServerContextStatus];
-    #private;
 }
-import Server from './Server.js';
-import ServerClient from './ServerClient.js';
+export default ServerContext;
 //# sourceMappingURL=ServerContext.d.ts.map

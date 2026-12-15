@@ -1,1 +1,1 @@
-{"version":3,"file":"ClientStateManager.d.ts","sourceRoot":"","sources":["../../src/client/ClientStateManager.js"],"names":[],"mappings":";;;;;AAEA;;;;;;GAMG;AAEH;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAqDG;AACH;CAAoD;6BAhEvB,+BAA+B"}
+{"version":3,"file":"ClientStateManager.d.ts","sourceRoot":"","sources":["../../src/client/ClientStateManager.js"],"names":[],"mappings":"AAAA,OAAO,gBAAgB,MAAM,+BAA+B,CAAC;AAG1D,YAAU,kBAAkB,GAC5B,SAAA,CAAA;AAFH;;;;;;GAMG;AAEH;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;GAqDG;AACH,cAAM,kBAAmB,SAAQ,gBAAgB;CAAG;eAErC,kBAAkB"}

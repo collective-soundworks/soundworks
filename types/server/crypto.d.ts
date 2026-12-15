@@ -1,5 +1,5 @@
 /** @private */
-export function encryptData(obj: any): any;
+export declare function encryptData(obj: any): any;
 /** @private */
-export function decryptData(encryptedData: any): any;
+export declare function decryptData(encryptedData: any): any;
 //# sourceMappingURL=crypto.d.ts.map

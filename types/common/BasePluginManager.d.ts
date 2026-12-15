@@ -1,14 +1,7 @@
-export const kPluginManagerStart: unique symbol;
-export const kPluginManagerStop: unique symbol;
-export const kPluginManagerInstances: unique symbol;
-export default BasePluginManager;
-/**
- * Callback executed when a plugin internal state is updated.
- */
+export declare const kPluginManagerStart: unique symbol;
+export declare const kPluginManagerStop: unique symbol;
+export declare const kPluginManagerInstances: unique symbol;
 export type pluginManagerOnStateChangeCallback = (fullState: Map<string, ClientPlugin | ServerPlugin>, initiator: ClientPlugin | ServerPlugin | null) => any;
-/**
- * Delete the registered {@link pluginManagerOnStateChangeCallback}.
- */
 export type pluginManagerDeleteOnStateChangeCallback = () => any;
 /**
  * Callback executed when a plugin internal state is updated.
@@ -26,13 +19,24 @@ export type pluginManagerDeleteOnStateChangeCallback = () => any;
  */
 /** @private */
 declare class BasePluginManager {
+    #private;
     constructor(node: any);
+    /**
+     * Initialize all registered plugins.
+     *
+     * Executed during the {@link Client#init} or {@link Client#stop} initialization step.
+     *
+     * @private
+     */
+    private [kPluginManagerStart];
+    /** @private */
+    private [kPluginManagerStop];
     /**
      * Status of the plugin manager
      *
      * @type {'idle'|'inited'|'started'|'errored'}
      */
-    get status(): "idle" | "inited" | "started" | "errored";
+    get status(): 'idle' | 'inited' | 'started' | 'errored';
     /**
      * Alias for existing plugins (i.e. plugin-scripting), remove once updated
      * @private
@@ -117,18 +121,6 @@ declare class BasePluginManager {
      * unsubscribe();
      */
     onStateChange(callback: pluginManagerOnStateChangeCallback): pluginManagerDeleteOnStateChangeCallback;
-    /**
-     * Initialize all registered plugins.
-     *
-     * Executed during the {@link Client#init} or {@link Client#stop} initialization step.
-     *
-     * @private
-     */
-    private [kPluginManagerStart];
-    /** @private */
-    private [kPluginManagerStop];
-    /** @private */
-    private [kPluginManagerInstances];
-    #private;
 }
+export default BasePluginManager;
 //# sourceMappingURL=BasePluginManager.d.ts.map

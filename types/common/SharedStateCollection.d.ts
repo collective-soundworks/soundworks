@@ -1,3 +1,11 @@
+export type sharedStateCollectionOnUpdateCallback = (state: SharedState, newValues: Object | any, oldValues: Object | any, unsubscribe: sharedStateCollectionDeleteOnUpdateCallback) => any;
+export type sharedStateCollectionDeleteOnUpdateCallback = () => any;
+export type sharedStateCollectionOnAttachCallback = (state: SharedState) => any;
+export type sharedStateCollectionDeleteOnAttachCallback = () => any;
+export type sharedStateCollectionOnDetachCallback = (state: SharedState) => any;
+export type sharedStateCollectionDeleteOnDetachCallback = () => any;
+export type sharedStateCollectionOnChangeCallback = () => any;
+export type sharedStateCollectionDeleteOnChangeCallback = () => any;
 /**
  * Callback to execute when an update is triggered on one of the shared states
  * of the collection.
@@ -51,42 +59,7 @@
  *
  * @callback sharedStateCollectionDeleteOnChangeCallback
  */
-export const kSharedStateCollectionInit: unique symbol;
-export default SharedStateCollection;
-/**
- * Callback to execute when an update is triggered on one of the shared states
- * of the collection.
- */
-export type sharedStateCollectionOnUpdateCallback = (state: SharedState, newValues: Object | any, oldValues: Object | any, unsubscribe: sharedStateCollectionDeleteOnUpdateCallback) => any;
-/**
- * Delete the registered {@link sharedStateCollectionOnUpdateCallback} when executed.
- */
-export type sharedStateCollectionDeleteOnUpdateCallback = () => any;
-/**
- * Callback to execute when an new shared state is added to the collection
- */
-export type sharedStateCollectionOnAttachCallback = (state: SharedState) => any;
-/**
- * Delete the registered {@link sharedStateCollectionOnAttachCallback} when executed.
- */
-export type sharedStateCollectionDeleteOnAttachCallback = () => any;
-/**
- * Callback to execute when an shared state is removed from the collection, i.e.
- * has been deleted by its owner.
- */
-export type sharedStateCollectionOnDetachCallback = (state: SharedState) => any;
-/**
- * Delete the registered {@link sharedStateCollectionOnDetachCallback} when executed.
- */
-export type sharedStateCollectionDeleteOnDetachCallback = () => any;
-/**
- * Callback to execute when any state of the collection is attached, removed, or updated.
- */
-export type sharedStateCollectionOnChangeCallback = () => any;
-/**
- * Delete the registered {@link sharedStateCollectionOnChangeCallback}.
- */
-export type sharedStateCollectionDeleteOnChangeCallback = () => any;
+export declare const kSharedStateCollectionInit: unique symbol;
 /**
  * The `SharedStateCollection` interface represent a collection of all states
  * created from a given class name on the network.
@@ -106,7 +79,10 @@ export type sharedStateCollectionDeleteOnChangeCallback = () => any;
  * @hideconstructor
  */
 declare class SharedStateCollection {
+    #private;
     constructor(stateManager: any, className: any, options?: {});
+    /** @private */
+    private [kSharedStateCollectionInit];
     /**
      * Size of the collection, alias `size`
      * @type {number}
@@ -130,7 +106,7 @@ declare class SharedStateCollection {
     /**
      * @deprecated Use {@link SharedStateCollection#getDescription} instead.
      */
-    getSchema(paramName?: null): any;
+    getSchema(paramName?: null): Record<string, SharedStateParameterDescription> | SharedStateParameterDescription;
     /**
      * Return the underlying {@link SharedStateClassDescription} or the
      * {@link SharedStateParameterDescription} if `paramName` is given.
@@ -187,28 +163,7 @@ declare class SharedStateCollection {
      * @return {any[]}
      */
     getUnsafe(name: string): any[];
-    /**
-     * Update all states of the collection with given values.
-     *
-     * The returned `Promise` resolves on a list of objects that contains the applied updates,
-     * and resolves after all the `onUpdate` callbacks have resolved themselves
-     *
-     * @overload
-     * @param {object} updates - key / value pairs of updates to apply to the collection.
-     * @returns {Promise<Array<Object>>} - Promise to the list of (coerced) updates.
-     */
     set(updates: object): Promise<Array<Object>>;
-    /**
-     * Update all states of the collection with given values.
-     *
-     * The returned `Promise` resolves on a list of objects that contains the applied updates,
-     * and resolves after all the `onUpdate` callbacks have resolved themselves
-     *
-     * @overload
-     * @param {SharedStateParameterName} name - Name of the parameter.
-     * @param {*} value - Value of the parameter.
-     * @returns {Promise<Array<Object>>} - Promise to the list of (coerced) updates.
-     */
     set(name: SharedStateParameterName, value: any): Promise<Array<Object>>;
     /**
      * Subscribe to any updates in the collection.
@@ -221,7 +176,6 @@ declare class SharedStateCollection {
      * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
      *  the registered listener when executed.
      */
-    onUpdate(callback: sharedStateCollectionOnUpdateCallback, executeListener?: boolean | undefined): sharedStateCollectionDeleteOnUpdateCallback;
     /**
      * Subscribe to updates in the collection filtered by a given parameter name.
      *
@@ -234,7 +188,61 @@ declare class SharedStateCollection {
      * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
      *  the registered listener when executed.
      */
-    onUpdate(paramName: SharedStateParameterName, callback: sharedStateCollectionOnUpdateCallback, executeListener?: boolean | undefined): sharedStateCollectionDeleteOnUpdateCallback;
+    /**
+     * Register a function to execute when any shared state of the collection is updated.
+     *
+     * Alternative signatures:
+     * - `collection.onUpdate(callback, executeListener)`
+     * - `collection.onUpdate(paramName, callback, executeListener)`
+     *
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateCollectionOnUpdateCallback}
+     *  callback - Callback to execute when an update is applied on a state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
+     *  the registered listener when executed.
+     */
+    onUpdate(callback: sharedStateCollectionOnUpdateCallback, executeListener?: boolean): sharedStateCollectionDeleteOnUpdateCallback;
+    /**
+     * Subscribe to any updates in the collection.
+     *
+     * @overload
+     * @param {sharedStateCollectionOnUpdateCallback}
+     *  callback - Callback to execute when an update is applied on a state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
+     *  the registered listener when executed.
+     */
+    /**
+     * Subscribe to updates in the collection filtered by a given parameter name.
+     *
+     * @overload
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateCollectionOnUpdateCallback}
+     *  callback - Callback to execute when an update is applied on a state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
+     *  the registered listener when executed.
+     */
+    /**
+     * Register a function to execute when any shared state of the collection is updated.
+     *
+     * Alternative signatures:
+     * - `collection.onUpdate(callback, executeListener)`
+     * - `collection.onUpdate(paramName, callback, executeListener)`
+     *
+     * @param {SharedStateParameterName} paramName
+     * @param {sharedStateCollectionOnUpdateCallback}
+     *  callback - Callback to execute when an update is applied on a state.
+     * @param {Boolean} [executeListener=false] - Execute the callback immediately
+     *  with current state values. Note that `oldValues` will be set to `{}`.
+     * @returns {sharedStateCollectionDeleteOnUpdateCallback} - Function that delete
+     *  the registered listener when executed.
+     */
+    onUpdate(paramName: SharedStateParameterName, callback: sharedStateCollectionOnUpdateCallback, executeListener?: boolean): sharedStateCollectionDeleteOnUpdateCallback;
     /**
      * Register a function to execute when a shared state is attached to the collection,
      * i.e. when a node creates a new state from same {@link SharedState} class.
@@ -329,9 +337,7 @@ declare class SharedStateCollection {
      *  executing with the first value in the array as currentValue.
      * @return {T}
      */
-    reduce<T>(func: Function, initialValue: T, ...args: any[]): T;
-    /** @private */
-    private [kSharedStateCollectionInit];
+    reduce<T>(func: Function, initialValue: T): T;
     /**
      * Iterable API, e.g. for use in `for .. of` loops
      */
@@ -341,6 +347,6 @@ declare class SharedStateCollection {
             done: boolean;
         };
     };
-    #private;
 }
+export default SharedStateCollection;
 //# sourceMappingURL=SharedStateCollection.d.ts.map

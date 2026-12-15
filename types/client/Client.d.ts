@@ -1,6 +1,9 @@
-export const kClientVersionTest: unique symbol;
-export const kClientOnStatusChangeCallbacks: unique symbol;
-export default Client;
+import ClientContextManager from './ClientContextManager.js';
+import ClientPluginManager from './ClientPluginManager.js';
+import ClientSocket from './ClientSocket.js';
+import ClientStateManager from './ClientStateManager.js';
+export declare const kClientVersionTest: unique symbol;
+export declare const kClientOnStatusChangeCallbacks: unique symbol;
 /**
  * The `Client` class is the main entry point for the client-side of a soundworks
  * application.
@@ -26,6 +29,7 @@ export default Client;
  * ```
  */
 declare class Client {
+    #private;
     /**
      * @param {ClientConfig} config - Configuration of the soundworks client.
      * @throws Will throw if the given config object is invalid.
@@ -42,7 +46,7 @@ declare class Client {
      *
      * @type {'node'|'browser'}
      */
-    get runtime(): "node" | "browser";
+    get runtime(): 'node' | 'browser';
     /**
      * Role of the client in the application.
      *
@@ -123,7 +127,9 @@ declare class Client {
      *
      * @type {'idle'|'inited'|'started'|'errored'}
      */
-    get status(): "idle" | "inited" | "started" | "errored";
+    get status(): 'idle' | 'inited' | 'started' | 'errored';
+    /** @private */
+    private #dispatchStatus;
     /**
      * The `init` method is part of the initialization lifecycle of the `soundworks`
      * client. Most of the time, this method will be implicitly executed by the
@@ -210,11 +216,6 @@ declare class Client {
      * @returns {Function} Function that delete the listener when executed.
      */
     onStatusChange(callback: Function): Function;
-    [kClientOnStatusChangeCallbacks]: Set<any>;
-    #private;
 }
-import ClientSocket from './ClientSocket.js';
-import ClientContextManager from './ClientContextManager.js';
-import ClientPluginManager from './ClientPluginManager.js';
-import ClientStateManager from './ClientStateManager.js';
+export default Client;
 //# sourceMappingURL=Client.d.ts.map
