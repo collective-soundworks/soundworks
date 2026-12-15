@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## v5.8.1 - 2026-12-15
+
+- Fix: Issue with typescript types
+
 ## v5.8.0 - 2026-10-01
 
 - Feat: SharedState#waitFor accept arbitrary function as condition
