@@ -7,7 +7,7 @@ export const kBasePluginStatus = Symbol.for('soundworks:base-plugin-status');
  * Callback executed when the plugin state is updated.
  *
  * @callback pluginOnStateChangeCallback
- * @param {BasePlugin#state} state - Current state of the plugin.
+ * @param {'idle'|'inited'|'started'|'errored'} status - Current status of the plugin.
  */
 
 /**

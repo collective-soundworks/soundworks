@@ -6,7 +6,7 @@ export const kClientPluginName = Symbol.for('soundworks:client-plugin-name');
  * Callback executed when the plugin state is updated.
  *
  * @callback ClientPlugin~onStateChangeCallback
- * @param {ClientPlugin#state} state - Current state of the plugin.
+ * @param {'idle'|'inited'|'started'|'errored'} status - Current status of the plugin.
  */
 
 /**

@@ -5,7 +5,7 @@ export default BasePluginManager;
 /**
  * Callback executed when a plugin internal state is updated.
  */
-export type pluginManagerOnStateChangeCallback = (: object, initiator: ClientPlugin | ServerPlugin | null) => any;
+export type pluginManagerOnStateChangeCallback = (fullState: Map<string, ClientPlugin | ServerPlugin>, initiator: ClientPlugin | ServerPlugin | null) => any;
 /**
  * Delete the registered {@link pluginManagerOnStateChangeCallback}.
  */
@@ -14,7 +14,7 @@ export type pluginManagerDeleteOnStateChangeCallback = () => any;
  * Callback executed when a plugin internal state is updated.
  *
  * @callback pluginManagerOnStateChangeCallback
- * @param {object<string, ClientPlugin|ServerPlugin>} fullState - List of all plugins.
+ * @param {Map<string, ClientPlugin|ServerPlugin>} fullState - List of all plugins.
  * @param {ClientPlugin|ServerPlugin|null} initiator - Plugin that initiated the
  *  update. The value is `null` if the change was initiated by the state manager
  *  (e.g. when the initialization of the plugins starts).

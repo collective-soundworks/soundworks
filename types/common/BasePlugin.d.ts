@@ -3,7 +3,7 @@ export default BasePlugin;
 /**
  * Callback executed when the plugin state is updated.
  */
-export type pluginOnStateChangeCallback = (#state: BasePlugin) => any;
+export type pluginOnStateChangeCallback = (status: "idle" | "inited" | "started" | "errored") => any;
 /**
  * Delete the registered {@link pluginOnStateChangeCallback}.
  */
@@ -12,7 +12,7 @@ export type pluginDeleteOnStateChangeCallback = () => any;
  * Callback executed when the plugin state is updated.
  *
  * @callback pluginOnStateChangeCallback
- * @param {BasePlugin#state} state - Current state of the plugin.
+ * @param {'idle'|'inited'|'started'|'errored'} status - Current status of the plugin.
  */
 /**
  * Delete the registered {@link pluginOnStateChangeCallback}.

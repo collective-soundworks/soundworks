@@ -3,12 +3,12 @@ export default ClientPlugin;
 /**
  * ~onStateChangeCallback
  */
-export type ClientPlugin = (#state: ClientPlugin) => any;
+export type ClientPlugin = (status: "idle" | "inited" | "started" | "errored") => any;
 /**
  * Callback executed when the plugin state is updated.
  *
  * @callback ClientPlugin~onStateChangeCallback
- * @param {ClientPlugin#state} state - Current state of the plugin.
+ * @param {'idle'|'inited'|'started'|'errored'} status - Current status of the plugin.
  */
 /**
  * Delete the registered {@link ClientPlugin~onStateChangeCallback}.
