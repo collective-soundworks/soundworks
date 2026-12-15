@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 
 // just check that the changelog has been updated in postversion script
 // and display an Warning message if no version entry found
@@ -9,7 +9,7 @@ const version = JSON.parse(fs.readFileSync('package.json')).version;
 
 if (!fs.existsSync('CHANGELOG.md')) {
   const msg = `> [CHECK CHANGELOG.md] No changelog file found`;
-  console.log(chalk.yellow(msg));
+  console.log(styleText('yellow', msg));
   process.exit();
 }
 
@@ -22,7 +22,7 @@ const versionsInChangelog = changelog.split('\n')
 
 if (!versionsInChangelog.includes(version)) {
   const msg = `> [CHECK CHANGELOG.md] WARNING - no entry found for version v${version}`;
-  console.log(chalk.yellow(msg));
+  console.log(styleText('yellow', msg));
 } else {
-  console.log(chalk.green('> [CHECK CHANGELOG.md] ok'));
+  console.log(styleText('green', '> [CHECK CHANGELOG.md] ok'));
 }

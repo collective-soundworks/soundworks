@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import chalk from 'chalk';
+import { styleText } from 'node:util';
 
 // Generates the `src/common/version.js` file, for checking that client and
 // server use the same soundworks version
@@ -16,4 +16,4 @@ export default '${newVersion}';
 
 fs.writeFileSync(pathname, code);
 
-console.log(chalk.green(`> [UPDATE VERSION] version.js updated to ${newVersion}`))
+console.log(styleText('green', `> [UPDATE VERSION] version.js updated to ${newVersion}`))
