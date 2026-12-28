@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## v5.8.1 - 2026-12-15
+## v5.8.2 - 2026-12-15
 
 - Fix: Issue with typescript types
 

@@ -26,7 +26,7 @@
  *
  * @typedef ServerAppConfig
  * @type {object}
- * @property {object<ClientRole, ClientDescription>} clients - Definition of the application clients.
+ * @property {Record<ClientRole, ClientDescription>} clients - Definition of the application clients.
  * @property {string} [name=''] - Name of the application.
  * @property {string} [author=''] - Name of the author.
  */
